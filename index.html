@@ -1,0 +1,902 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ceylon Pirates - Ultimate Neon Loading Screen</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;900&family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        body {
+            background-color: #000;
+            font-family: 'Roboto', sans-serif;
+            color: #fff;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            align-items: center;
+            padding: 40px 20px 20px 20px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* 🌌 BACKGROUND SLIDESHOW */
+        .slideshow {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -2;
+            list-style: none;
+        }
+        .slideshow li {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            opacity: 0;
+            z-index: -2;
+            animation: imageAnimation 24s linear infinite; 
+        }
+        .slideshow li:nth-child(1) { background-image: url('slide1.jpg'); }
+        .slideshow li:nth-child(2) { background-image: url('slide2.jpg'); animation-delay: 8s; }
+        .slideshow li:nth-child(3) { background-image: url('slide3.jpg'); animation-delay: 16s; }
+
+        @keyframes imageAnimation {
+            0% { opacity: 0; animation-timing-function: ease-in; }
+            8% { opacity: 1; }
+            33% { opacity: 1; }
+            41% { opacity: 0; }
+            100% { opacity: 0; }
+        }
+
+        /* 🖤 ULTRA DARK OVERLAY */
+        .overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle, rgba(0,0,0,0.65) 0%, rgba(0,0,0,0.96) 100%);
+            z-index: -1;
+        }
+
+        /* 🎯 MAIN CONTENT */
+        .main-content {
+            text-align: center;
+            margin-top: auto;
+            margin-bottom: auto;
+            z-index: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        /* 🎯 🌀 LOGO CONTAINER */
+        .logo-wrapper {
+            position: relative;
+            width: 180px;
+            height: 180px;
+            margin-bottom: 25px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            animation: floatAnimation 4s ease-in-out infinite;
+        }
+
+        .neon-ring {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            border: 3px solid transparent;
+            border-top: 3px solid #00d4ff;
+            border-bottom: 3px solid #00d4ff;
+            border-left: 3px solid transparent;
+            border-right: 3px solid transparent;
+            box-shadow: 0 0 20px rgba(0, 212, 255, 0.5), inset 0 0 20px rgba(0, 212, 255, 0.5);
+            animation: rotateRing 2s linear infinite; 
+        }
+
+        .logo-container {
+            width: 160px;
+            height: 160px;
+            border-radius: 50%;
+            overflow: hidden;
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            background: #000;
+            z-index: 2;
+            box-shadow: 0 0 25px rgba(0, 212, 255, 0.6);
+            animation: pulseGlowLogo 2s ease-in-out infinite alternate;
+        }
+
+        .server-logo {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        @keyframes rotateRing {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        @keyframes floatAnimation {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+            100% { transform: translateY(0px); }
+        }
+
+        @keyframes pulseGlowLogo {
+            0% { box-shadow: 0 0 15px rgba(0, 212, 255, 0.4); }
+            100% { box-shadow: 0 0 35px rgba(0, 212, 255, 0.9), 0 0 55px rgba(0, 212, 255, 0.5); }
+        }
+
+        /* ⚡ SERVER INFO CARD */
+        .server-info-card {
+            background: rgba(0, 0, 0, 0.75);
+            border: 1px solid rgba(0, 212, 255, 0.3);
+            box-shadow: 0 0 20px rgba(0, 212, 255, 0.15), inset 0 0 15px rgba(0, 212, 255, 0.05);
+            padding: 15px 30px;
+            border-radius: 8px;
+            margin-bottom: 25px;
+            display: flex;
+            gap: 40px;
+            justify-content: center;
+            align-items: center;
+            backdrop-filter: blur(5px);
+        }
+
+        .info-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .info-label {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.75rem;
+            color: #888;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 4px;
+        }
+
+        .info-value {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: #fff;
+            text-shadow: 0 0 8px rgba(255, 255, 255, 0.4);
+        }
+
+        .info-value.cyan {
+            color: #00d4ff;
+            text-shadow: 0 0 10px rgba(0, 212, 255, 0.6);
+        }
+
+        /* 🌟 WELCOME TEXT STYLE */
+        .welcome-text {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.1rem;
+            font-weight: 700;
+            letter-spacing: 10px;
+            text-transform: uppercase;
+            color: #00d4ff;
+            margin-bottom: 5px;
+            text-shadow: 0 0 8px rgba(0, 212, 255, 0.6);
+            animation: pulseGlowWelcome 2s infinite alternate;
+        }
+
+        /* 💎 FUTURISTIC NEON SERVER NAME */
+        .server-name {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 4.2rem;
+            font-weight: 900;
+            letter-spacing: 8px;
+            text-transform: uppercase;
+            color: #fff;
+            -webkit-text-stroke: 1px rgba(0, 212, 255, 0.6);
+            text-shadow: 
+                0 0 5px #fff,
+                0 0 10px #fff,
+                0 0 20px #00d4ff,
+                0 0 40px #00d4ff,
+                0 0 80px #00d4ff,
+                0 0 120px rgba(0, 212, 255, 0.8);
+            animation: cyberNeonPulse 2.5s infinite alternate;
+        }
+
+        @keyframes pulseGlowWelcome {
+            0% { text-shadow: 0 0 8px rgba(0, 212, 255, 0.4); opacity: 0.8; }
+            100% { text-shadow: 0 0 18px rgba(0, 212, 255, 1); opacity: 1; }
+        }
+
+        @keyframes cyberNeonPulse {
+            0% {
+                text-shadow: 
+                    0 0 4px #fff,
+                    0 0 8px #fff,
+                    0 0 15px #00d4ff,
+                    0 0 30px #00d4ff,
+                    0 0 60px #00d4ff,
+                    0 0 90px rgba(0, 212, 255, 0.6);
+            }
+            100% {
+                text-shadow: 
+                    0 0 6px #fff,
+                    0 0 14px #fff,
+                    0 0 25px #00d4ff,
+                    0 0 50px #00d4ff,
+                    0 0 100px #00d4ff,
+                    0 0 150px rgba(0, 212, 255, 1);
+            }
+        }
+
+        .server-tagline {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.1rem;
+            font-weight: 700;
+            letter-spacing: 5px;
+            text-transform: uppercase;
+            color: #00d4ff; 
+            margin-top: 15px;
+            text-shadow: 0 0 10px rgba(0, 212, 255, 0.8);
+        }
+
+        /* 🔊 MUSIC BUTTON */
+        .music-btn {
+            background: rgba(0, 212, 255, 0.05);
+            border: 2px solid #00d4ff;
+            color: #00d4ff;
+            padding: 10px 25px;
+            font-size: 0.9rem;
+            font-weight: bold;
+            text-transform: uppercase;
+            cursor: pointer;
+            border-radius: 5px;
+            margin-top: 25px;
+            transition: 0.3s ease;
+            box-shadow: 0 0 15px rgba(0, 212, 255, 0.3);
+            letter-spacing: 1px;
+        }
+
+        /* 🌊 AUDIO WAVE */
+        .audio-waves {
+            display: flex;
+            justify-content: center;
+            align-items: flex-end;
+            height: 45px;
+            gap: 6px;
+            margin-top: 20px;
+            opacity: 0;
+            transition: opacity 0.5s ease;
+        }
+        .audio-waves.playing { opacity: 1; }
+        .wave-bar {
+            width: 6px;
+            height: 8px;
+            background: #00d4ff;
+            box-shadow: 0 0 12px #00d4ff, 0 0 20px rgba(0, 212, 255, 0.5);
+            border-radius: 3px;
+        }
+        .audio-waves.playing .wave-bar:nth-child(1) { animation: bounce 0.6s ease-in-out infinite alternate; }
+        .audio-waves.playing .wave-bar:nth-child(2) { animation: bounce 0.4s ease-in-out infinite alternate 0.1s; }
+        .audio-waves.playing .wave-bar:nth-child(3) { animation: bounce 0.8s ease-in-out infinite alternate 0.2s; }
+        .audio-waves.playing .wave-bar:nth-child(4) { animation: bounce 0.5s ease-in-out infinite alternate 0.15s; }
+        .audio-waves.playing .wave-bar:nth-child(5) { animation: bounce 0.9s ease-in-out infinite alternate 0.3s; }
+
+        @keyframes bounce {
+            0% { height: 8px; }
+            100% { height: 45px; }
+        }
+
+        /* 🔗 SOCIAL MEDIA ICON BUTTONS */
+        .social-container {
+            display: flex;
+            gap: 20px;
+            margin-top: 30px;
+        }
+        .social-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 55px;
+            height: 55px;
+            font-size: 1.5rem; 
+            text-decoration: none;
+            border-radius: 50%; 
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            background: rgba(0, 0, 0, 0.6);
+        }
+        .social-btn:hover { transform: scale(1.15); }
+        
+        .btn-discord { border: 2px solid #5865F2; color: #5865F2; box-shadow: 0 0 10px rgba(88, 101, 242, 0.2); }
+        .btn-discord:hover { background: #5865F2; color: #fff; box-shadow: 0 0 25px #5865F2; }
+        
+        .btn-youtube { border: 2px solid #FF0000; color: #FF0000; box-shadow: 0 0 10px rgba(255, 0, 0, 0.2); }
+        .btn-youtube:hover { background: #FF0000; color: #fff; box-shadow: 0 0 25px #FF0000; }
+        
+        .btn-facebook { border: 2px solid #1877F2; color: #1877F2; box-shadow: 0 0 10px rgba(24, 119, 242, 0.2); }
+        .btn-facebook:hover { background: #1877F2; color: #fff; box-shadow: 0 0 25px #1877F2; }
+
+        /* 🏹 SIDEBAR INTERACTIVE TABS (Left/Right) */
+        .interactive-tab {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 65px; 
+            height: 320px; 
+            background: rgba(10, 10, 10, 0.9);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            z-index: 10;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .tab-rules {
+            right: 0;
+            border-left: 4px solid #ff0055;
+            box-shadow: -5px 0 20px rgba(255, 0, 85, 0.3);
+            border-radius: 12px 0 0 12px;
+        }
+        .tab-rules:hover { background: rgba(255, 0, 85, 0.2); box-shadow: -8px 0 30px #ff0055; width: 75px; }
+
+        .tab-events {
+            left: 0;
+            border-right: 4px solid #00d4ff;
+            box-shadow: 5px 0 20px rgba(0, 212, 255, 0.3);
+            border-radius: 0 12px 12px 0;
+        }
+        .tab-events:hover { background: rgba(0, 212, 255, 0.2); box-shadow: 8px 0 30px #00d4ff; width: 75px; }
+
+        .tab-text {
+            font-family: 'Orbitron', sans-serif;
+            writing-mode: vertical-rl;
+            text-transform: uppercase;
+            font-weight: 900;
+            font-size: 1.1rem; 
+            letter-spacing: 5px; 
+        }
+        .tab-rules .tab-text { color: #ff0055; text-shadow: 0 0 10px #ff0055; }
+        .tab-events .tab-text { color: #00d4ff; text-shadow: 0 0 10px #00d4ff; transform: rotate(180deg); }
+
+        /* 👑 YATIN SEWENA VIP CLICK BUTTON */
+        .bottom-vip-btn {
+            background: rgba(0, 0, 0, 0.85);
+            border: 2px solid #00ff66;
+            color: #00ff66;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.9rem;
+            font-weight: 900;
+            letter-spacing: 2px;
+            padding: 8px 24px;
+            border-radius: 20px 20px 0 0;
+            cursor: pointer;
+            box-shadow: 0 -4px 15px rgba(0, 255, 102, 0.3);
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-top: 15px;
+        }
+        .bottom-vip-btn:hover {
+            background: #00ff66;
+            color: #000;
+            box-shadow: 0 -6px 25px #00ff66;
+            padding-bottom: 12px;
+        }
+
+        /* 📜 SIDEBARS */
+        .sidebar {
+            position: absolute;
+            background: rgba(0, 0, 0, 0.95);
+            z-index: 99;
+            padding: 40px 30px;
+            display: flex;
+            flex-direction: column;
+            transition: all 0.5s cubic-bezier(0.77, 0, 0.175, 1);
+        }
+        
+        .sidebar-rules { top: 0; right: -460px; width: 440px; height: 100%; border-left: 3px solid #ff0055; box-shadow: -10px 0 35px rgba(255, 0, 85, 0.3); }
+        .sidebar-rules.open { right: 0; }
+
+        .sidebar-events { top: 0; left: -460px; width: 440px; height: 100%; border-right: 3px solid #00d4ff; box-shadow: 10px 0 35px rgba(0, 212, 255, 0.3); }
+        .sidebar-events.open { left: 0; }
+
+        /* 👑 VIP PANEL (Slides UP from bottom) */
+        .sidebar-vip {
+            bottom: -550px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 720px;
+            height: 480px;
+            border-top: 4px solid #00ff66;
+            box-shadow: 0 -10px 40px rgba(0, 255, 102, 0.35);
+            border-radius: 16px 16px 0 0;
+        }
+        .sidebar-vip.open { bottom: 0; }
+
+        .sidebar-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 15px;
+            margin-bottom: 25px;
+        }
+        .sidebar-rules .sidebar-header { border-bottom: 2px solid rgba(255, 0, 85, 0.3); }
+        .sidebar-events .sidebar-header { border-bottom: 2px solid rgba(0, 212, 255, 0.3); }
+        .sidebar-vip .sidebar-header { border-bottom: 2px solid rgba(0, 255, 102, 0.3); }
+
+        .sidebar-header h2 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.6rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+        .sidebar-rules .sidebar-header h2 { color: #ff0055; text-shadow: 0 0 10px rgba(255, 0, 85, 0.5); }
+        .sidebar-events .sidebar-header h2 { color: #00d4ff; text-shadow: 0 0 10px rgba(0, 212, 255, 0.5); }
+        .sidebar-vip .sidebar-header h2 { color: #00ff66; text-shadow: 0 0 10px rgba(0, 255, 102, 0.5); }
+
+        .close-btn {
+            background: none;
+            border: 1px solid #fff;
+            color: #fff;
+            padding: 5px 12px;
+            font-size: 0.8rem;
+            cursor: pointer;
+            border-radius: 3px;
+            font-weight: bold;
+            transition: 0.2s;
+        }
+        .close-btn:hover { background: #fff; color: #000; }
+
+        /* RULES LIST UI */
+        .rules-list { list-style: none; display: flex; flex-direction: column; gap: 15px; }
+        .rules-list li { position: relative; padding-left: 25px; line-height: 1.4; }
+        .rules-list li::before { content: "•"; position: absolute; left: 0; top: -2px; color: #ff0055; font-size: 1.5rem; text-shadow: 0 0 8px #ff0055; }
+        .rules-list strong { color: #fff; font-size: 1rem; display: block; margin-bottom: 2px; }
+        .rules-list p { color: #bbb; font-size: 0.85rem; }
+
+        /* EVENT SLIDER UI */
+        .event-slider-container { display: flex; flex-direction: column; height: 100%; justify-content: space-between; }
+        .event-card { display: none; flex-direction: column; height: 100%; animation: fadeIn 0.4s ease; }
+        .event-card.active { display: flex; }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .event-photo-wrapper {
+            width: 100%;
+            height: 200px;
+            border-radius: 6px;
+            overflow: hidden;
+            border: 2px solid rgba(0, 212, 255, 0.3);
+            box-shadow: 0 0 15px rgba(0, 212, 255, 0.1);
+            margin-bottom: 20px;
+        }
+        .event-img { width: 100%; height: 100%; object-fit: cover; }
+
+        .event-details h3 { font-size: 1.3rem; color: #fff; margin-bottom: 8px; letter-spacing: 1px; text-transform: uppercase; }
+        .event-date { font-size: 0.9rem; color: #00d4ff; font-weight: bold; margin-bottom: 12px; text-transform: uppercase; letter-spacing: 1px; }
+        .event-desc { color: #ccc; font-size: 0.9rem; line-height: 1.5; }
+
+        .slider-controls { display: flex; justify-content: space-between; margin-top: auto; padding-top: 20px; }
+        .ctrl-btn {
+            background: rgba(0, 212, 255, 0.1);
+            border: 1px solid #00d4ff;
+            color: #00d4ff;
+            padding: 8px 20px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            cursor: pointer;
+            border-radius: 4px;
+            transition: 0.2s;
+        }
+        .ctrl-btn:hover { background: #00d4ff; color: #000; box-shadow: 0 0 15px #00d4ff; }
+
+        /* 👑 VIP CARDS LAYOUT */
+        .vip-packages-row {
+            display: flex;
+            justify-content: space-between;
+            gap: 20px;
+            margin-top: 10px;
+        }
+        
+        /* CLICKABLE VIP CARD LINK WRAPPER */
+        .vip-card-link {
+            flex: 1;
+            text-decoration: none;
+            color: #fff;
+            display: block;
+        }
+        
+        .vip-card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 10px;
+            padding: 20px 15px;
+            text-align: center;
+            transition: all 0.3s ease;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        .vip-card-link:hover .vip-card {
+            transform: translateY(-8px);
+            background: rgba(0, 255, 102, 0.06);
+            box-shadow: 0 5px 15px rgba(0, 255, 102, 0.15);
+        }
+        .vip-card-img {
+            width: 75px;
+            height: 75px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-bottom: 15px;
+            box-shadow: 0 0 15px rgba(255,255,255,0.1);
+        }
+        .vip-card h3 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.1rem;
+            margin-bottom: 10px;
+            letter-spacing: 1px;
+        }
+        .vip-card ul {
+            list-style: none;
+            padding: 0;
+            margin-bottom: 20px;
+            text-align: left;
+            width: 100%;
+        }
+        .vip-card ul li {
+            font-size: 0.8rem;
+            color: #ccc;
+            margin-bottom: 6px;
+            padding-left: 15px;
+            position: relative;
+        }
+        .vip-card ul li::before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: #00ff66;
+            font-weight: bold;
+        }
+        .vip-price {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.15rem;
+            color: #00ff66;
+            font-weight: 900;
+            display: block;
+            margin-top: auto; /* Push price to bottom */
+            text-shadow: 0 0 10px rgba(0,255,102,0.3);
+        }
+        .buy-now-lbl {
+            font-size: 0.65rem;
+            color: #aaa;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-top: 5px;
+        }
+
+        /* ⚙️ LOADING TEXT */
+        .footer-status {
+            z-index: 1;
+            width: 100%;
+            max-width: 500px;
+            text-align: center;
+            background: rgba(0, 0, 0, 0.7);
+            padding: 12px;
+            border-radius: 6px;
+            border: 1px solid rgba(0, 212, 255, 0.3);
+            box-shadow: 0 0 15px rgba(0, 212, 255, 0.1);
+            margin-bottom: 15px;
+        }
+        #status-text { font-family: 'Orbitron', sans-serif; font-size: 0.9rem; letter-spacing: 2px; color: #00d4ff; font-weight: bold; }
+
+        /* 👑 POWERED BY */
+        .powered-by {
+            z-index: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            font-size: 0.95rem;
+            color: #888;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            font-weight: 600;
+        }
+        .my-logo { width: 42px; height: auto; opacity: 0.85; filter: drop-shadow(0 0 5px rgba(255, 255, 255, 0.2)); }
+
+        /* 💰 SPONSOR BANNER (HIDDEN) */
+        .sponsor-card-box {
+            position: absolute; 
+            bottom: 30px; 
+            right: 30px; 
+            background: rgba(0, 0, 0, 0.85); 
+            border: 1px solid #ffaa00; 
+            box-shadow: 0 0 15px rgba(255, 170, 0, 0.25); 
+            padding: 12px 20px; 
+            border-radius: 6px; 
+            z-index: 10;
+            width: 250px;
+            height: 66px;
+            overflow: hidden;
+            backdrop-filter: blur(5px);
+        }
+    </style>
+</head>
+<body>
+
+    <audio id="bg-music" src="music.mp3" loop autoplay></audio>
+
+    <ul class="slideshow">
+        <li></li>
+        <li></li>
+        <li></li>
+    </ul>
+    <div class="overlay"></div>
+
+    <div class="interactive-tab tab-events" onclick="toggleSidebar('events')">
+        <div class="tab-text">❮❮❮ EVENTS</div>
+    </div>
+    
+    <div class="interactive-tab tab-rules" onclick="toggleSidebar('rules')">
+        <div class="tab-text">RULES ❯❯❯</div>
+    </div>
+
+    <div class="main-content">
+        
+        <div class="logo-wrapper">
+            <div class="neon-ring"></div>
+            <div class="logo-container"><img src="server_logo.png" alt="Logo" class="server-logo"></div>
+        </div>
+        
+        <div class="server-info-card">
+            <div class="info-item">
+                <span class="info-label">Multiplier</span>
+                <span class="info-value cyan">2X</span>
+            </div>
+            <div class="info-item">
+                <span class="info-label">Mode</span>
+                <span class="info-value">PVP</span>
+            </div>
+            <div class="info-item">
+                <span class="info-label">Map Size</span>
+                <span class="info-value">3500</span>
+            </div>
+        </div>
+       
+        <p class="welcome-text">WELCOME TO</p>
+        <h1 class="server-name">CEYLON PIRATES</h1> 
+        <p class="server-tagline">ONE ISLAND. ONE CREW. RULE THE SEAS.</p>
+        
+        <button class="music-btn" id="play-btn" onclick="toggleMusic()">🔊 ENABLE MUSIC</button>
+
+        <div class="audio-waves" id="visualizer">
+            <div class="wave-bar"></div>
+            <div class="wave-bar"></div>
+            <div class="wave-bar"></div>
+            <div class="wave-bar"></div>
+            <div class="wave-bar"></div>
+        </div>
+
+        <div class="social-container">
+            <a href="https://discord.gg/YOUR_LINK" target="_blank" class="social-btn btn-discord" title="Discord">
+                <i class="fab fa-discord"></i>
+            </a>
+            <a href="https://youtube.com/YOUR_LINK" target="_blank" class="social-btn btn-youtube" title="YouTube">
+                <i class="fab fa-youtube"></i>
+            </a>
+            <a href="https://facebook.com/YOUR_LINK" target="_blank" class="social-btn btn-facebook" title="Facebook">
+                <i class="fab fa-facebook-f"></i>
+            </a>
+        </div>
+    </div>
+
+    <div class="sidebar sidebar-rules" id="rulesSidebar">
+        <div class="sidebar-header">
+            <h2>Server Rules</h2>
+            <button class="close-btn" onclick="toggleSidebar('rules')">CLOSE X</button>
+        </div>
+        <ul class="rules-list">
+            <li><strong>1. NO HACKS / SCRIPTS</strong><p>Any use of cheats, recoil scripts, or exploits will lead to a permanent ban.</p></li>
+            <li><strong>2. TEAM LIMIT</strong><p>Do not exceed the maximum squad limit. Teaming is strictly banned.</p></li>
+            <li><strong>3. NO TOXICITY / RACISM</strong><p>Keep the chat clean. Racism, hate speech, or severe toxicity equals a chat mute/ban.</p></li>
+            <li><strong>4. NO STREAM SNIPING</strong><p>Respect content creators. Intentional stream sniping will get you kicked.</p></li>
+            <li><strong>5. RESPECT STAFF</strong><p>Admins/Mods are here to help. Do not argue or spam them in-game or Discord.</p></li>
+        </ul>
+        <h2 style="color: #9d1717; font-family: 'Orbitron', sans-serif; letter-spacing: 5px; margin-bottom: 10px; text-shadow: 0 0 10px #00d4ff; margin-top: 20px;">admins by SL_OXide</h2>
+    </div>
+
+    <div class="sidebar sidebar-events" id="eventsSidebar">
+        <div class="sidebar-header">
+            <h2>Upcoming Events</h2>
+            <button class="close-btn" onclick="toggleSidebar('events')">CLOSE X</button>
+        </div>
+        
+        <div class="event-slider-container">
+            <div class="event-card active">
+                <div class="event-photo-wrapper">
+                    <img src="event1.jpg" alt="Event 1" class="event-img">
+                </div>
+                <div class="event-details">
+                    <h3>PVP Arena Championship</h3>
+                    <p class="event-date">📅 MAY 10TH - 20:00 UTC</p>
+                    <p class="event-desc">Join the ultimate 1v1 tournament at our custom arena monument. Huge rewards including Elite Loot Crates and Scrap packages for the champion!</p>
+                </div>
+            </div>
+
+            <div class="event-card">
+                <div class="event-photo-wrapper">
+                    <img src="event2.jpg" alt="Event 2" class="event-img">
+                </div>
+                <div class="event-details">
+                    <h3>Screams from the Mine</h3>
+                    <p class="event-date">📅 MAY 17TH - 18:00 UTC</p>
+                    <p class="event-desc">A special PvE event inside the Giant Excavator. Fight waves of heavy scientists to unlock hidden rooms packed with high-tier components.</p>
+                </div>
+            </div>
+
+            <div class="slider-controls">
+                <button class="ctrl-btn" onclick="moveSlider(-1)">❮ PREV</button>
+                <button class="ctrl-btn" onclick="moveSlider(1)">NEXT ❯</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="sidebar sidebar-vip" id="vipSidebar">
+        <div class="sidebar-header">
+            <h2><i class="fas fa-crown" style="color: #00ff66;"></i> Premium VIP Packages</h2>
+            <button class="close-btn" onclick="toggleSidebar('vip')">CLOSE X</button>
+        </div>
+        
+        <div class="vip-packages-row">
+            
+            <a href="https://your-store-link.com/bronze" target="_blank" class="vip-card-link">
+                <div class="vip-card" style="border-color: rgba(205, 127, 50, 0.3);">
+                    <img src="vip_bronze.png" alt="Bronze" class="vip-card-img" style="border: 2px solid #cd7f32;">
+                    <h3 style="color: #cd7f32;">BRONZE VIP</h3>
+                    <ul>
+                        <li>+2 Base Teleports</li>
+                        <li>Queue Skip Active</li>
+                        <li>Basic Kit Access</li>
+                    </ul>
+                    <span class="vip-price">Rs. 500 / mo</span>
+                    <span class="buy-now-lbl">Click to Buy ➔</span>
+                </div>
+            </a>
+
+            <a href="https://your-store-link.com/gold" target="_blank" class="vip-card-link">
+                <div class="vip-card" style="border-color: rgba(255, 215, 0, 0.3);">
+                    <img src="vip_gold.png" alt="Gold" class="vip-card-img" style="border: 2px solid #ffd700;">
+                    <h3 style="color: #ffd700;">GOLD VIP</h3>
+                    <ul>
+                        <li>+5 Base Teleports</li>
+                        <li>SkinBox Unlocked</li>
+                        <li>Custom Discord Role</li>
+                        <li>Auto-Doors Feature</li>
+                    </ul>
+                    <span class="vip-price">Rs. 1000 / mo</span>
+                    <span class="buy-now-lbl">Click to Buy ➔</span>
+                </div>
+            </a>
+
+            <a href="https://your-store-link.com/pirate" target="_blank" class="vip-card-link">
+                <div class="vip-card" style="border-color: rgba(0, 212, 255, 0.3);">
+                    <img src="vip_pirate.png" alt="Pirate King" class="vip-card-img" style="border: 2px solid #00d4ff;">
+                    <h3 style="color: #00d4ff;">PIRATE KING</h3>
+                    <ul>
+                        <li>Unlimited Teleports</li>
+                        <li>Exclusive VIP Kits</li>
+                        <li>Colored In-game Tag</li>
+                        <li>Bypass Building Block</li>
+                    </ul>
+                    <span class="vip-price">Rs. 2500 / mo</span>
+                    <span class="buy-now-lbl">Click to Buy ➔</span>
+                </div>
+            </a>
+            
+        </div>
+    </div>
+
+    <div class="sponsor-card-box" style="display: none;"></div>
+
+    <div style="width: 100%; display: flex; flex-direction: column; align-items: center; z-index: 1;">
+        <div class="footer-status">
+            <p id="status-text">LOADING ASSETS...</p>
+        </div>
+        <div class="powered-by">
+            <span>powered by</span>
+            <img src="my_logo.png" alt="My Logo" class="my-logo">
+        </div>
+
+        <button class="bottom-vip-btn" onclick="toggleSidebar('vip')">
+            <i class="fas fa-crown"></i> VIP PACKS
+        </button>
+    </div>
+
+    <script>
+        var music = document.getElementById("bg-music");
+        var btn = document.getElementById("play-btn");
+        var waves = document.getElementById("visualizer");
+        
+        var rulesSidebar = document.getElementById("rulesSidebar");
+        var eventsSidebar = document.getElementById("eventsSidebar");
+        var vipSidebar = document.getElementById("vipSidebar");
+
+        var currentEventIdx = 0;
+        var eventCards = document.querySelectorAll(".event-card");
+
+        window.addEventListener("DOMContentLoaded", () => {
+            music.play().then(() => {
+                waves.classList.add("playing");
+                btn.innerHTML = "🔇 MUTE MUSIC";
+            }).catch((error) => {
+                btn.innerHTML = "🔊 ENABLE MUSIC";
+            });
+        });
+
+        function toggleMusic() {
+            if (music.paused) {
+                music.play();
+                waves.classList.add("playing");
+                btn.innerHTML = "🔇 MUTE MUSIC";
+            } else {
+                music.pause();
+                waves.classList.remove("playing");
+                btn.innerHTML = "🔊 ENABLE MUSIC";
+            }
+        }
+
+        function toggleSidebar(type) {
+            if (type === 'rules') {
+                rulesSidebar.classList.toggle("open");
+                eventsSidebar.classList.remove("open");
+                vipSidebar.classList.remove("open");
+            } else if (type === 'events') {
+                eventsSidebar.classList.toggle("open");
+                rulesSidebar.classList.remove("open");
+                vipSidebar.classList.remove("open");
+            } else if (type === 'vip') {
+                vipSidebar.classList.toggle("open");
+                rulesSidebar.classList.remove("open");
+                eventsSidebar.classList.remove("open");
+            }
+        }
+
+        function moveSlider(direction) {
+            eventCards[currentEventIdx].classList.remove("active");
+            currentEventIdx += direction;
+            if (currentEventIdx >= eventCards.length) { currentEventIdx = 0; }
+            else if (currentEventIdx < 0) { currentEventIdx = eventCards.length - 1; }
+            eventCards[currentEventIdx].classList.add("active");
+        }
+
+        function GameStage(stage) {
+            document.getElementById("status-text").innerHTML = stage.toUpperCase();
+        }
+    </script>
+</body>
+</html>
